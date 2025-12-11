@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: elearning-backend
+  
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Keycloak issuer URI - must match your Keycloak realm
+          issuer-uri: http://localhost:8080/realms/elearning-realm
+          # JWK Set URI (public keys for JWT validation)
+          jwk-set-uri: http://localhost:8080/realms/elearning-realm/protocol/openid-connect/certs
+
+# Actuator endpoints for health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.elearning: DEBUG
+    org.springframework.security: DEBUG
